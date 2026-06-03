@@ -12,7 +12,7 @@ export function SubmissionsList() {
           Submitted profiles
         </h2>
         <p className="mt-3 text-sm text-muted-foreground">
-          Successful submissions will appear here as cards after the forms are connected.
+          Your submitted cards will land here.
         </p>
       </section>
     );
@@ -26,7 +26,7 @@ export function SubmissionsList() {
             Submitted profiles
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Every successful submission is stored in history and displayed here.
+            Every successful submit stays in the list.
           </p>
         </div>
 

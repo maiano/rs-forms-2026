@@ -16,9 +16,11 @@ function formatSubmissionDate(timestamp: number) {
 export function SubmissionCard({ submission, isNew = false }: SubmissionCardProps) {
   return (
     <article
+      data-new={isNew || undefined}
       className={cn(
         'rounded-3xl border border-border bg-card p-5 shadow-sm transition-colors',
-        isNew && 'border-primary bg-[color-mix(in_oklch,var(--card)_82%,var(--primary)_18%)]'
+        isNew &&
+          'submission-card-new border-primary bg-[color-mix(in_oklch,var(--card)_82%,var(--primary)_18%)]'
       )}
     >
       <div className="mb-4 flex items-start gap-4">
@@ -40,9 +42,16 @@ export function SubmissionCard({ submission, isNew = false }: SubmissionCardProp
             </span>
           </div>
 
-          <p className="mt-2 text-xs text-muted-foreground">
-            Submitted {formatSubmissionDate(submission.createdAt)}
-          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <p className="text-xs text-muted-foreground">
+              Submitted {formatSubmissionDate(submission.createdAt)}
+            </p>
+            {isNew ? (
+              <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-medium text-primary">
+                Just added
+              </span>
+            ) : null}
+          </div>
         </div>
       </div>
 
