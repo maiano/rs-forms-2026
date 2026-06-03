@@ -79,7 +79,7 @@ export function HookProfileForm({ onSuccess }: HookProfileFormProps) {
 
   const {
     control,
-    formState: { errors, isSubmitting, isValid },
+    formState: { dirtyFields, errors, isSubmitting, isValid, touchedFields },
     handleSubmit,
     register,
     reset,
@@ -95,14 +95,23 @@ export function HookProfileForm({ onSuccess }: HookProfileFormProps) {
   const passwordValue = watch(PROFILE_FORM_FIELD_NAMES.password);
   const confirmPasswordValue = watch(PROFILE_FORM_FIELD_NAMES.confirmPassword);
   const passwordStrength = getPasswordStrength(passwordValue);
+  const hasConfirmPasswordInteraction =
+    touchedFields.confirmPassword || dirtyFields.confirmPassword;
   const passwordMismatchMessage =
-    confirmPasswordValue && passwordValue && confirmPasswordValue !== passwordValue
+    hasConfirmPasswordInteraction &&
+    confirmPasswordValue &&
+    passwordValue &&
+    confirmPasswordValue !== passwordValue
       ? 'Passwords must match'
       : undefined;
 
   useEffect(() => {
+    if (!hasConfirmPasswordInteraction) {
+      return;
+    }
+
     void trigger(PROFILE_FORM_FIELD_NAMES.confirmPassword);
-  }, [confirmPasswordValue, passwordValue, trigger]);
+  }, [confirmPasswordValue, hasConfirmPasswordInteraction, passwordValue, trigger]);
 
   const onSubmit = async (values: ProfileFormInput) => {
     const data = schema.parse(values);
@@ -225,7 +234,13 @@ export function HookProfileForm({ onSuccess }: HookProfileFormProps) {
               type="password"
               {...register(PROFILE_FORM_FIELD_NAMES.confirmPassword)}
             />
-            <FieldError message={errors.confirmPassword?.message ?? passwordMismatchMessage} />
+            <FieldError
+              message={
+                hasConfirmPasswordInteraction
+                  ? errors.confirmPassword?.message ?? passwordMismatchMessage
+                  : undefined
+              }
+            />
           </div>
         </div>
 
