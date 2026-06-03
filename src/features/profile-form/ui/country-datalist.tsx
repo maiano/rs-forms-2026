@@ -1,8 +1,13 @@
-interface CountryDatalistProps {
+import type { InputHTMLAttributes, Ref } from 'react';
+import { Input } from '@/shared/ui';
+
+interface CountryDatalistProps
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'name' | 'defaultValue'> {
   id: string;
   name: string;
   countries: string[];
   defaultValue?: string;
+  inputRef?: Ref<HTMLInputElement>;
 }
 
 export function CountryDatalist({
@@ -10,15 +15,18 @@ export function CountryDatalist({
   name,
   countries,
   defaultValue,
+  inputRef,
+  ...props
 }: CountryDatalistProps) {
   return (
     <>
-      <input
+      <Input
         id={id}
         name={name}
         list={`${id}-list`}
         defaultValue={defaultValue}
-        className="flex h-10 w-full rounded-xl border border-input bg-background px-4 py-2 text-sm outline-none transition focus:ring-1 focus:ring-ring/50 placeholder:text-muted-foreground"
+        ref={inputRef}
+        {...props}
       />
       <datalist id={`${id}-list`}>
         {countries.map((country) => (

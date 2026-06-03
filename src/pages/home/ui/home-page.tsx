@@ -1,3 +1,4 @@
+import { HookProfileForm } from '@/features/profile-form/ui/hook-profile-form';
 import { useState } from 'react';
 import { UncontrolledProfileForm } from '@/features/profile-form/ui/uncontrolled-profile-form';
 import { Button, Modal } from '@/shared/ui';
@@ -81,11 +82,7 @@ export function HomePage() {
         onClose={closeModal}
       >
         {modalType === 'uncontrolled' ? <UncontrolledProfileForm onSuccess={closeModal} /> : null}
-        {modalType === 'hook' ? (
-          <div className="rounded-2xl bg-secondary p-5 text-sm text-secondary-foreground">
-            RHF form goes here next.
-          </div>
-        ) : null}
+        {modalType === 'hook' ? <HookProfileForm onSuccess={closeModal} /> : null}
       </Modal>
     </>
   );
