@@ -19,13 +19,13 @@ const PASSWORD_CHECKS: PasswordCheck[] = [
 
 export function PasswordStrengthIndicator({ strength }: PasswordStrengthIndicatorProps) {
   return (
-    <div className="space-y-3 rounded-2xl bg-secondary p-4">
+    <div className="space-y-2 rounded-2xl bg-secondary p-3">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-medium text-secondary-foreground">Password checks</p>
         <span className="text-xs text-muted-foreground">{strength.passedChecksCount}/4</span>
       </div>
 
-      <ul className="grid gap-2 text-sm">
+      <ul className="grid gap-1.5 text-sm">
         {PASSWORD_CHECKS.map((check) => (
           <li key={check.key} className="flex items-center gap-2">
             <span

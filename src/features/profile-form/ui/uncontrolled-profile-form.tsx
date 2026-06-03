@@ -38,7 +38,8 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
 
   const [errors, setErrors] = useState<UncontrolledFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [passwordStrength, setPasswordStrength] = useState<PasswordStrength>(EMPTY_PASSWORD_STRENGTH);
+  const [passwordStrength, setPasswordStrength] =
+    useState<PasswordStrength>(EMPTY_PASSWORD_STRENGTH);
 
   const handlePasswordChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setPasswordStrength(getPasswordStrength(event.target.value));
@@ -90,15 +91,15 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
   };
 
   return (
-    <form className="grid gap-5" onSubmit={handleSubmit}>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-2">
+    <form className="grid gap-2" onSubmit={handleSubmit}>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1">
           <Label htmlFor={PROFILE_FORM_FIELD_NAMES.name}>Name</Label>
           <Input id={PROFILE_FORM_FIELD_NAMES.name} name={PROFILE_FORM_FIELD_NAMES.name} />
           <FieldError message={errors.name} />
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1">
           <Label htmlFor={PROFILE_FORM_FIELD_NAMES.age}>Age</Label>
           <Input
             id={PROFILE_FORM_FIELD_NAMES.age}
@@ -110,8 +111,8 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-2">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1">
           <Label htmlFor={PROFILE_FORM_FIELD_NAMES.email}>Email</Label>
           <Input
             id={PROFILE_FORM_FIELD_NAMES.email}
@@ -121,7 +122,7 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
           <FieldError message={errors.email} />
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1">
           <Label htmlFor={PROFILE_FORM_FIELD_NAMES.country}>Country</Label>
           <CountryDatalist
             id={PROFILE_FORM_FIELD_NAMES.country}
@@ -132,13 +133,13 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
         </div>
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-1">
         <Label htmlFor={PROFILE_FORM_FIELD_NAMES.gender}>Gender</Label>
         <select
           id={PROFILE_FORM_FIELD_NAMES.gender}
           name={PROFILE_FORM_FIELD_NAMES.gender}
           defaultValue="male"
-          className="flex h-10 w-full rounded-xl border border-input bg-background px-4 py-2 text-sm outline-none transition focus:ring-1 focus:ring-ring/50"
+          className="flex h-9 w-full rounded-xl border border-input bg-background px-3.5 py-2 text-sm outline-none transition focus:ring-1 focus:ring-ring/50"
         >
           <option value="male">Male</option>
           <option value="female">Female</option>
@@ -147,7 +148,7 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
         <FieldError message={errors.gender} />
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-1">
         <Label htmlFor={PROFILE_FORM_FIELD_NAMES.imageFile}>Profile image</Label>
         <Input
           id={PROFILE_FORM_FIELD_NAMES.imageFile}
@@ -158,9 +159,9 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
         <FieldError message={errors.imageFile} />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-        <div className="grid gap-5">
-          <div className="space-y-2">
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start">
+        <div className="grid gap-3">
+          <div className="space-y-1">
             <Label htmlFor={PROFILE_FORM_FIELD_NAMES.password}>Password</Label>
             <Input
               id={PROFILE_FORM_FIELD_NAMES.password}
@@ -171,7 +172,7 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
             <FieldError message={errors.password} />
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1">
             <Label htmlFor={PROFILE_FORM_FIELD_NAMES.confirmPassword}>Confirm password</Label>
             <Input
               id={PROFILE_FORM_FIELD_NAMES.confirmPassword}
@@ -185,17 +186,17 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
         <PasswordStrengthIndicator strength={passwordStrength} />
       </div>
 
-      <div className="space-y-2">
-        <div className="rounded-2xl border border-border bg-secondary px-4 py-3">
+      <div className="space-y-1">
+        <div className="rounded-2xl border border-border bg-secondary px-3.5 py-2.5">
           <input
             id={PROFILE_FORM_FIELD_NAMES.termsAccepted}
             name={PROFILE_FORM_FIELD_NAMES.termsAccepted}
             type="checkbox"
-            className="mt-1 h-4 w-4 rounded border-border accent-[var(--primary)]"
+            className="mt-1 h-4 w-4 rounded border-border accent-primary"
           />
           <Label
             htmlFor={PROFILE_FORM_FIELD_NAMES.termsAccepted}
-            className="ml-3 inline text-sm text-secondary-foreground"
+            className="ml-2.5 inline text-sm text-secondary-foreground"
           >
             I accept the Terms and Conditions.
           </Label>
@@ -203,8 +204,8 @@ export function UncontrolledProfileForm({ onSuccess }: UncontrolledProfileFormPr
         <FieldError message={errors.termsAccepted} />
       </div>
 
-      <div className="flex justify-end gap-3 pt-2">
-        <Button type="submit" loading={isSubmitting}>
+      <div className="flex justify-end gap-2 pt-0.5">
+        <Button type="submit" size="sm" loading={isSubmitting}>
           Submit uncontrolled form
         </Button>
       </div>
