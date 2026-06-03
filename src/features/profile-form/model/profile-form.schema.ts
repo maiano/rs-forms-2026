@@ -29,10 +29,13 @@ export function createProfileSchema(countries: string[]) {
         .refine(isFirstLetterUppercase, {
           message: 'Name must start with an uppercase letter',
         }),
-      age: z.coerce
-        .number({
-          error: 'Age must be a number',
+      age: z
+        .union([z.string(), z.number()])
+        .transform((value) => (typeof value === 'string' ? value.trim() : value))
+        .refine((value) => value !== '', {
+          message: 'Age must be a number',
         })
+        .transform((value) => (typeof value === 'number' ? value : Number(value)))
         .refine((value) => Number.isFinite(value), {
           message: 'Age must be a number',
         })
