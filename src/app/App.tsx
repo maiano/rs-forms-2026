@@ -1,3 +1,5 @@
+import { HomePage } from '@/pages/home/ui/home-page';
+
 export function App() {
-  return <p>Hello world!</p>;
+  return <HomePage />;
 }
